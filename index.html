@@ -2,324 +2,167 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<title>Odhalujeme nesrovnalosti</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktivní detektivní hra: hledej nesrovnalosti v obrázcích vytvořených umělou inteligencí.">
+<title>AI detektiv – Odhal, co nesedí!</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  margin: 0;
-  padding: 20px;
-}
-
-/* HLAVIČKA */
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.header-left img,
-.header-right img {
-  height: 60px;
-}
-
-.header-left {
-  text-align: left;
-}
-
-.header-right {
-  text-align: right;
-}
-
-.support-text {
-  font-size: 11px;
-}
-
-.header-center {
-  text-align: center;
-  flex: 1;
-}
-
-.header-center h1 {
-  margin: 0;
-}
-
-.header-center h2 {
-  margin: 5px 0 0;
-  font-size: 18px;
-  color: #555;
-}
-
-/* MODRÝ BOX */
-#method {
-  background: #eef3ff;
-  border-left: 6px solid #4a90e2;
-  padding: 15px;
-  margin: 10px 0 20px 0;
-}
-
-/* BLOK */
-#method {
-  background: #eef3ff;
-  border-left: 6px solid #4a90e2;
-  padding: 15px;
-  margin: 20px 0;
-}
-
-/* RESPONZIVNÍ GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-/* KARTA */
-.case {
-  background: white;
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-
-.case img {
-  width: 100%;
-  height: 220px;
-  object-fit: contain;
-  background: #eee;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-
-
-/* BUTTONY */
-button {
-  margin: 5px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: 0.8;
-}
-
-/* FULLSCREEN */
-#viewer {
-  display: none;
-  position: fixed;
-  top:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.9);
-  justify-content:center;
-  align-items:center;
-}
-
-#viewer img {
-  max-width:90%;
-  max-height:90%;
-}
-
-#close {
-  position:absolute;
-  top:20px;
-  right:30px;
-  color:white;
-  font-size:30px;
-  cursor:pointer;
-}
-
-
-
-.img-box {
-  background: transparent;
-  padding: 0;
-}
-
-
-/* CO JSME SI Z PROJEKTU ODNESLI */
-.learning-outcome {
-  background: #fff;
-  border-radius: 10px;
-  padding: 18px 20px;
-  margin: 0 0 25px;
-}
-.learning-outcome h2 {
-  margin: 0 0 15px;
-  text-align: center;
-  font-size: 22px;
-  color: #333;
-}
-.learning-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-.learning-item {
-  background: #f4f6f8;
-  border-radius: 8px;
-  padding: 14px;
-}
-.learning-item h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  color: #315f91;
-}
-.learning-item p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-
-  
+:root{--blue:#245b91;--blue2:#eaf2fb;--ink:#243247;--muted:#64748b;--line:#dce5ef;--bg:#f4f6f8;--green:#23734c}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 22px}
+.header img{max-height:58px;max-width:150px;object-fit:contain}
+.support{font-size:11px;color:var(--muted)}
+.brand{text-align:right}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
+.subtitle{text-align:center;color:#526174;margin:8px 0 22px;font-size:18px}
+.intro,.game,.learn,.finish{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20334a0a}
+.intro{background:var(--blue2);border-color:#d6e5f6}
+.intro h2,.learn h2,.finish h2{margin:0 0 8px;color:#234f7e}
+.intro p{margin:5px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:#fff;border:1px solid #d5e2f0;border-radius:30px;padding:6px 11px;font-size:13px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.progress-label{font-weight:bold;color:var(--blue)}
+.progress{height:9px;background:#e8edf3;border-radius:20px;overflow:hidden;flex:1;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:#4385c5;transition:width .25s}
+.task-title{font-size:23px;margin:0}
+.task-hint{color:var(--muted);margin:3px 0 14px}
+.image-frame{background:#edf1f5;border-radius:12px;display:flex;justify-content:center;align-items:center;min-height:240px;padding:10px}
+.image-frame img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.prompt{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:12px}
+.prompt strong{display:block;color:#315f91;margin-bottom:3px}
+label{font-weight:bold;display:block;margin:14px 0 6px}
+textarea{width:100%;min-height:84px;border:1px solid #cbd5e1;border-radius:10px;padding:11px;font:inherit;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:9px;padding:10px 15px;font-size:15px;font-weight:bold;cursor:pointer;background:#e8eef5;color:#29425e}
+button:hover{filter:brightness(.97)}
+button.primary{background:var(--blue);color:white}
+button.solution{background:#e8f4ed;color:#216342}
+button:disabled{opacity:.45;cursor:not-allowed}
+.solution-box{display:none;margin-top:16px;border:2px solid #b9ddc7;background:#f1faf4;border-radius:12px;padding:15px}
+.solution-box.show{display:block}
+.solution-box h3{margin:0 0 8px;color:#216342}
+.solution-box img{display:block;max-width:100%;max-height:470px;object-fit:contain;margin:10px auto;border-radius:8px;background:#fff}
+.selfcheck{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:12px;background:#f7f9fc;border-radius:10px}
+.selfcheck input{margin-top:5px;transform:scale(1.15)}
+.finish{text-align:center;display:none}
+.finish.show{display:block}
+.score{font-size:30px;font-weight:bold;color:var(--green)}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.learn-item{background:#f5f8fc;border-radius:10px;padding:13px}
+.learn-item h3{font-size:16px;color:#315f91;margin:0 0 5px}
+.learn-item p{margin:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+.viewer{display:none;position:fixed;inset:0;background:#07111eeF;z-index:10;align-items:center;justify-content:center;padding:25px}
+.viewer.open{display:flex}
+.viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
+.viewer button{position:absolute;top:15px;right:18px;background:white}
+@media(max-width:650px){body{padding:12px}.header{gap:8px}.header img{max-width:85px;max-height:42px}.header-center{flex:1}.support{font-size:9px}.intro,.game,.learn,.finish{padding:15px}.image-frame{min-height:170px}}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+<header class="header">
+ <div><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
+ <div class="brand"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
+</header>
+<h1>🕵️ AI detektiv</h1>
+<p class="subtitle">Odhal, co nesedí! Dokážeš najít chyby v obrázcích vytvořených umělou inteligencí?</p>
 
-<div class="header">
- 
-<div class="header-left">
-    <img src="logo-o2-chytra-skola.png">
-    <div class="support-text">Podpořeno z programu O2 Chytrá škola.</div>
-  </div>
-
-  <div class="header-center">
-    <h1>Odhalujeme nesrovnalosti v AI obrázcích</h1>
-    <h2>Jak poznat, že ne všechno, co vytvoří umělá inteligence, musí být pravda</h2>
-  </div>
-
-  
-    <div class="header-right">
-    <img src="logo-zs-pastelka.png">
-  </div>
-
-</div>
-
-
-  
-
-
-
-<section class="learning-outcome">
-  <h2>Co jsme si z projektu odnesli</h2>
-  <div class="learning-columns">
-    <div class="learning-item">
-      <h3>Co jsme dělali</h3>
-      <p>Připravili jsme 11 obrázků vytvořených umělou inteligencí. Hledali jsme v nich nesrovnalosti a upozorňovali na detaily, které působí neobvykle nebo nedávají smysl.</p>
-    </div>
-    <div class="learning-item">
-      <h3>Co jsme se naučili</h3>
-      <p>Zaměřovat se na detaily, pozorněji prohlížet obrázky a přemýšlet nad tím, zda všechno, co na nich vidíme, odpovídá skutečnosti.</p>
-    </div>
-    <div class="learning-item">
-      <h3>Co jsme si uvědomili</h3>
-      <p>Obrázek může na první pohled působit věrohodně, a přesto obsahovat chyby. Proto bychom neměli automaticky věřit všemu, co nám umělá inteligence vytvoří.</p>
-    </div>
-  </div>
+<section class="intro">
+ <h2>Vítej v detektivní výzvě!</h2>
+ <p>Umělá inteligence umí vytvářet obrázky, které vypadají jako skutečné. Někdy v nich ale najdeme zvláštní detaily, nelogické předměty nebo věci, které spolu nedávají smysl.</p>
+ <p>Tvým úkolem je prohlédnout si všech 11 obrázků, zahrát si na detektiva a odhalit co nejvíce nesrovnalostí. Až budeš hotov/a, porovnej své postřehy s řešením, které připravili žáci.</p>
+ <div class="pills"><span class="pill">🔎 Pozorně prohlížej</span><span class="pill">💡 Přemýšlej v souvislostech</span><span class="pill">🧠 Ověřuj, nehádej</span></div>
 </section>
 
-<div class="grid" id="board"></div>
+<section class="game" id="game">
+ <div class="topline">
+  <span class="progress-label" id="counter">Úkol 1 z 11</span>
+  <div class="progress" aria-label="Postup hrou"><span id="progressBar"></span></div>
+ </div>
+ <h2 class="task-title" id="taskTitle">Případ č. 1</h2>
+ <p class="task-hint">Prohlédni si obrázek. Můžeš si ho kliknutím zvětšit.</p>
+ <div class="image-frame"><img id="taskImage" alt="Obrázek k detektivnímu úkolu"></div>
+ <div class="prompt-grid">
+  <div class="prompt"><strong>👀 Neobvyklé detaily</strong>Je na obrázku něco zvláštního, zdeformovaného nebo navíc?</div>
+  <div class="prompt"><strong>🔤 Text a nápisy</strong>Dávají písmena, čísla a nápisy smysl?</div>
+  <div class="prompt"><strong>💡 Světlo a stíny</strong>Odpovídají stíny a světlo tomu, co vidíš?</div>
+  <div class="prompt"><strong>🧩 Souvislosti</strong>Hodí se k sobě všechny předměty a jejich části?</div>
+ </div>
+ <label for="observation">Co podezřelého jsi objevil/a?</label>
+ <textarea id="observation" placeholder="Popiš, čeho sis všiml/a. Můžeš uvést i více detailů."></textarea>
+ <div class="actions">
+  <button class="solution" id="revealBtn">🔍 Zobrazit žákovské řešení</button>
+  <button id="prevBtn">← Předchozí</button>
+  <button class="primary" id="nextBtn">Další úkol →</button>
+ </div>
+ <div class="solution-box" id="solutionBox">
+  <h3>🧑‍🎓 Jak nesrovnalosti odhalili žáci?</h3>
+  <p>Podívej se na jejich řešení a porovnej ho se svými postřehy. Všiml/a sis stejných detailů? Objevil/a jsi ještě něco dalšího?</p>
+  <img id="solutionImage" alt="Žákovské řešení obrázku">
+  <label class="selfcheck"><input type="checkbox" id="foundIt"> <span>Našel/našla jsem alespoň jednu nesrovnalost.</span></label>
+ </div>
+</section>
 
-<div id="viewer">
-  <div id="close" onclick="closeViewer()">✖</div>
-  <img id="bigImg">
+<section class="finish" id="finish">
+ <h2>🎉 Detektivní mise splněna!</h2>
+ <p>Dokončil/a jsi všech 11 případů.</p>
+ <div class="score" id="score">0 z 11</div>
+ <p id="scoreText"></p>
+ <button class="primary" id="restartBtn">Zahrát znovu</button>
+</section>
+
+<section class="learn">
+ <h2>🧠 Co si z toho odnést?</h2>
+ <div class="learn-grid">
+  <div class="learn-item"><h3>Obrázek není důkaz</h3><p>I velmi realisticky vypadající obrázek může obsahovat vymyšlené nebo chybné detaily.</p></div>
+  <div class="learn-item"><h3>Všímej si detailů</h3><p>Prohlédni si ruce, obličeje, nápisy, předměty, jejich části i pozadí.</p></div>
+  <div class="learn-item"><h3>Přemýšlej v souvislostech</h3><p>Zeptej se, jestli věci dávají smysl a odpovídají tomu, jak funguje skutečný svět.</p></div>
+  <div class="learn-item"><h3>Ověřuj informace</h3><p>Než obrázek začneš sdílet nebo mu uvěříš, zkus ověřit jeho původ a porovnat ho s důvěryhodnými zdroji.</p></div>
+ </div>
+</section>
+<footer>Výukový materiál ZŠ Pastelka • Projekt Odhalujeme nesrovnalosti v AI obrázcích • O2 Chytrá škola</footer>
 </div>
-
+<div class="viewer" id="viewer"><button id="closeViewer">✕ Zavřít</button><img id="viewerImage" alt="Zvětšený obrázek"></div>
 <script>
-
-// OBRÁZKY
-const images = [
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/1/Fale%C5%A1%20nebo%20pravda%201.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/2/Fale%C5%A1%20nebo%20pravda%202.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/3/Fale%C5%A1%20nebo%20pravda%203.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/4/Fale%C5%A1%20nebo%20pravda%204.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/5/Fale%C5%A1%20nebo%20pravda%205.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/6/Fale%C5%A1%20nebo%20pravda%206.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/7/Fale%C5%A1%20nebo%20pravda%207.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/8/Fale%C5%A1%20nebo%20pravda%208.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/9/Fale%C5%A1%20nebo%20pravda%209.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/10/Fale%C5%A1%20nebo%20pravda%2010.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/11/Fale%C5%A1%20nebo%20pravda%2011.jpg"
-];
-
-// ŘEŠENÍ
-const solutions = [
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/1/FnP%201.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/2/FnP%202.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/3/FnP%203.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/4/FnP%204.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/5/FnP%205.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/6/FnP%206.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/7/FnP%207.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/8/FnP%208.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/9/FnP%209.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/10/FnP%2010.jpg",
-"https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/11/FnP%2011.jpg"
-];
-
-// SPRÁVNÉ ODPOVĚDI
-const answers = [
-"fake","fake","fake","fake","fake",
-"fake","fake","fake","fake","fake","fake"
-];
-
-const board = document.getElementById("board");
-
-// GENEROVÁNÍ KARET
-images.forEach((src, i) => {
-
-  const box = document.createElement("div");
-  box.className = "case";
-
-  const title = document.createElement("h3");
-  title.textContent = "Obrázek " + (i+1);
-
-  const imgBox = document.createElement("div");
-  imgBox.className = "img-box";
-
-  const img = document.createElement("img");
-img.src = src;
-
-// ✅ kliknutí zvětší obrázek
-img.onclick = () => {
-  document.getElementById("bigImg").src = src;
-  document.getElementById("viewer").style.display = "flex";
-};
-
-
-  imgBox.appendChild(img);
-
-
-
-  const btnSolution = document.createElement("button");
-  btnSolution.textContent = "🔍 Co si myslíme my";
-
-  btnSolution.onclick = () => {
-    document.getElementById("bigImg").src = solutions[i];
-    document.getElementById("viewer").style.display = "flex";
-  };
-
-  box.appendChild(title);
-  box.appendChild(imgBox);
-  box.appendChild(btnSolution);
-
-  board.appendChild(box);
-});
-
-// ZAVŘENÍ
-function closeViewer(){
-  document.getElementById("viewer").style.display = "none";
+const base="https://raw.githubusercontent.com/zspastelka/Odhalujeme-nesrovnalosti-v-AI-obrazcich/main/img/";
+const images=Array.from({length:11},(_,i)=>base+(i+1)+"/Fale%C5%A1%20nebo%20pravda%20"+(i+1)+".jpg");
+const solutions=Array.from({length:11},(_,i)=>base+(i+1)+"/FnP%20"+(i+1)+".jpg");
+let current=0;
+const notes=Array(11).fill("");
+const found=Array(11).fill(false);
+const $=id=>document.getElementById(id);
+function render(){
+ $("counter").textContent="Úkol "+(current+1)+" z 11";
+ $("progressBar").style.width=((current+1)/11*100)+"%";
+ $("taskTitle").textContent="Případ č. "+(current+1);
+ $("taskImage").src=images[current];
+ $("taskImage").alt="AI obrázek číslo "+(current+1);
+ $("observation").value=notes[current];
+ $("solutionImage").src=solutions[current];
+ $("solutionBox").classList.remove("show");
+ $("foundIt").checked=found[current];
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").textContent=current===10?"Dokončit hru ✓":"Další úkol →";
 }
-
+$("observation").addEventListener("input",e=>notes[current]=e.target.value);
+$("foundIt").addEventListener("change",e=>found[current]=e.target.checked);
+$("revealBtn").addEventListener("click",()=>{$("solutionBox").classList.add("show");$("solutionBox").scrollIntoView({behavior:"smooth",block:"nearest"});});
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;render();}});
+$("nextBtn").addEventListener("click",()=>{
+ if(current<10){current++;render();}
+ else{$("game").style.display="none";$("finish").classList.add("show");const n=found.filter(Boolean).length;$("score").textContent=n+" z 11";$("scoreText").textContent=n===11?"Skvělá práce! Našel/našla jsi nesrovnalost u každého případu.":n>=7?"Výborně! Všiml/a sis mnoha podezřelých detailů.":n>=3?"Dobrá práce. Při dalším prohlížení zkus zpomalit a zaměřit se na drobnosti.":"Každý detektiv se učí pozorovat. Zkus si hru projít znovu a porovnávat detaily."; $("finish").scrollIntoView({behavior:"smooth"});}
+});
+$("restartBtn").addEventListener("click",()=>{current=0;notes.fill("");found.fill(false);$("finish").classList.remove("show");$("game").style.display="block";render();$("game").scrollIntoView({behavior:"smooth"});});
+function openViewer(src){$("viewerImage").src=src;$("viewer").classList.add("open");}
+$("taskImage").addEventListener("click",()=>openViewer(images[current]));
+$("solutionImage").addEventListener("click",()=>openViewer(solutions[current]));
+$("closeViewer").addEventListener("click",()=>$("viewer").classList.remove("open"));
+$("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))$("viewer").classList.remove("open");});
+render();
 </script>
-
 </body>
 </html>
