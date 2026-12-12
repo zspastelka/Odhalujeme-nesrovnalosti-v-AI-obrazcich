@@ -60,6 +60,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
 .viewer button{position:absolute;top:15px;right:18px;background:white}
 @media(max-width:650px){body{padding:12px}.header{gap:8px}.header img{max-width:85px;max-height:42px}.header-center{flex:1}.support{font-size:9px}.intro,.game,.learn,.finish{padding:15px}.image-frame{min-height:170px}}
+
+/* Sjednocená velikost výukových bloků podle stránky Co je to AI */
+.learning-outcome{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 3px 12px #20334a0a}
+.learning-columns,.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.learning-item,.learn-item{background:#f5f8fc;border:1px solid #4a90e2;border-radius:10px;padding:13px}
+.learning-item h3,.learn-item h3{font-size:16px;color:#315f91;margin:0 0 5px}
+.learning-item p,.learn-item p{margin:0}
+@media(max-width:650px){.learning-outcome{padding:15px}}
+
 </style>
 </head>
 <body>
