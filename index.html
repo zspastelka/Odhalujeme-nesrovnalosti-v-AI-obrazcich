@@ -69,16 +69,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .learning-item p,.learn-item p{margin:0}
 @media(max-width:650px){.learning-outcome{padding:15px}}
 
+
+/* Hlavička sjednocená s ostatními výukovými materiály */
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 10px;flex-wrap:nowrap}
+.header-left,.header-right{flex:0 0 auto}
+.header-left img,.header-right img{height:auto;max-height:58px;max-width:150px;object-fit:contain}
+.header-center{flex:1;min-width:0;text-align:center}
+.header-center h1{font-size:clamp(25px,4vw,38px);line-height:1.15;color:#1f4771}
+.header-center h2{font-size:18px;color:#526174;margin:8px 0 0;font-weight:normal}
+@media(max-width:650px){.header{gap:8px;margin:0 auto 10px;flex-wrap:nowrap}.header-left img,.header-right img{max-width:85px;max-height:42px}.header-center h1{font-size:clamp(20px,5vw,27px)}.header-center h2{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="header">
- <div><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
- <div class="brand"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
+ <div class="header-left"><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
+ <div class="header-center">
+  <h1>Odhalujeme nesrovnalosti v AI obrázcích</h1>
+  <h2>Odhal, co nesedí! Dokážeš najít chyby v obrázcích vytvořených umělou inteligencí?</h2>
+ </div>
+ <div class="header-right"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
 </header>
-<h1>Odhalujeme nesrovnalosti v AI obrázcích</h1>
-<p class="subtitle">Odhal, co nesedí! Dokážeš najít chyby v obrázcích vytvořených umělou inteligencí?</p>
 
 <section class="intro">
  <p>Umělá inteligence umí vytvářet obrázky, které vypadají jako skutečné. Někdy v nich ale najdeme zvláštní detaily, nelogické předměty nebo věci, které spolu nedávají smysl.</p>
