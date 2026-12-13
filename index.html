@@ -78,6 +78,43 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .header-center h1{font-size:clamp(25px,4vw,38px);line-height:1.15;color:#1f4771}
 .header-center h2{font-size:18px;color:#526174;margin:8px 0 0;font-weight:normal}
 @media(max-width:650px){.header{gap:8px;margin:0 auto 10px;flex-wrap:nowrap}.header-left img,.header-right img{height:auto;max-width:85px;max-height:42px}.header-center h1{font-size:clamp(20px,5vw,27px)}.header-center h2{font-size:15px}}
+
+/* Sjednocený vzhled podle stránky Od kresby k AI realitě */
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg,#f4f6f8);color:var(--ink,#243247);line-height:1.55}
+.wrap,.page{width:100%;max-width:none;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 10px;flex-wrap:nowrap}
+.header-left,.header-right{flex:0 0 auto}
+.header-left img,.header-right img{height:60px;max-height:none;max-width:180px;object-fit:contain}
+.header-center{flex:1;min-width:0;text-align:center}
+.header-center h1,.header-center .page-title{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
+.header-center h2,.header-center .subtitle,.header-center .page-subtitle{font-size:18px;line-height:1.4;color:#526174;margin:8px 0 0;font-weight:normal;text-align:center}
+.support,.support-text{font-size:11px;color:var(--muted,#64748b)}
+.intro{background:var(--blue2,#eaf2fb);border:1px solid #d6e5f6;border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 3px 12px #20334a0a}
+.intro p{margin:5px 0;line-height:1.6}
+.learning-outcome,.learn.project-outcome,.game,.learn,.finish,.quiz-panel,.reflection,.chat-panel,.gallery-intro,.game-panel,.activity,.lesson-section{background:#fff;border:1px solid var(--line,#dce5ef);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 3px 12px #20334a0a}
+#quiz,#mythQuiz{background:#fff;border:1px solid var(--line,#dce5ef);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 3px 12px #20334a0a}
+#quiz:before,#mythQuiz:before{background:#eaf2fb}
+.learning-outcome h2,.learn h2,.finish h2,.quiz-panel h2,.reflection h2,.chat-panel h2,.gallery-intro h2,.game-panel h2,.activity h2,.lesson-section h2{color:#234f7e}
+.learning-columns,.learning-outcome .learn-grid,.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.learning-item,.learn-item{background:#f5f8fc;border:1px solid #4a90e2;border-radius:10px;padding:13px}
+.learning-item h3,.learn-item h3{font-size:16px;color:#315f91;margin:0 0 5px}
+.learning-item p,.learn-item p{margin:0;line-height:1.55}
+.game-intro,.activity-intro{background:var(--blue2,#eaf2fb);border:1px solid #d6e5f6;border-radius:12px;padding:14px 16px;margin:0 0 18px;line-height:1.6;color:var(--ink,#243247)}
+.case{background:#fff;border:1px solid var(--line,#dce5ef);border-radius:12px;box-shadow:0 2px 8px #20334a0a}
+.gallery-heading{margin:20px 0 14px}
+.gallery-heading h2{color:#234f7e}
+footer,.footer{color:var(--muted,#64748b)}
+@media(max-width:650px){
+ body{padding:12px}
+ .header{gap:8px;margin:0 auto 10px;flex-wrap:nowrap}
+ .header-left,.header-right{flex:0 0 auto}
+ .header-left img,.header-right img{height:auto;max-width:85px;max-height:42px}
+ .header-center h1,.header-center .page-title{font-size:clamp(20px,5vw,27px)}
+ .header-center h2,.header-center .subtitle,.header-center .page-subtitle{font-size:15px}
+ .support,.support-text{font-size:9px}
+ .intro,.learning-outcome,.learn.project-outcome,.game,.learn,.finish,.quiz-panel,.reflection,.chat-panel,.gallery-intro,.game-panel,.activity,.lesson-section,#quiz,#mythQuiz{padding:15px}
+}
+
 </style>
 </head>
 <body>
