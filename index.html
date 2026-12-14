@@ -157,8 +157,6 @@ footer,.footer{color:var(--muted,#64748b)}
   <span class="progress-label" id="counter">Úkol 1 z 11</span>
   <div class="progress" aria-label="Postup hrou"><span id="progressBar"></span></div>
  </div>
- <h2 class="task-title" id="taskTitle">Případ č. 1</h2>
- <p class="task-hint">Prohlédni si obrázek. Můžeš si ho kliknutím zvětšit.</p>
  <div class="image-frame"><img id="taskImage" alt="Obrázek k detektivnímu úkolu"></div>
  <div class="prompt-grid">
   <div class="prompt"><strong>👀 Neobvyklé detaily</strong>Je na obrázku něco zvláštního, zdeformovaného nebo navíc?</div>
@@ -203,7 +201,6 @@ const $=id=>document.getElementById(id);
 function render(){
  $("counter").textContent="Úkol "+(current+1)+" z 11";
  $("progressBar").style.width=((current+1)/11*100)+"%";
- $("taskTitle").textContent="Případ č. "+(current+1);
  $("taskImage").src=images[current];
  $("taskImage").alt="AI obrázek číslo "+(current+1);
  $("observation").value=notes[current];
