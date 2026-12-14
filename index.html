@@ -180,9 +180,7 @@ footer,.footer{color:var(--muted,#64748b)}
 </section>
 
 <section class="finish" id="finish">
- <h2>🎉 Detektivní mise splněna!</h2>
- <p>Dokončil/a jsi všech 11 případů.</p>
- <div class="score" id="score">0 z 11</div>
+ <p>Viděl/a jsi všech 11 obrázků.</p>
  <p id="scoreText"></p>
  <button class="primary" id="restartBtn">Zahrát znovu</button>
 </section>
@@ -216,7 +214,7 @@ $("revealBtn").addEventListener("click",()=>{$("solutionBox").classList.add("sho
 $("prevBtn").addEventListener("click",()=>{if(current>0){current--;render();}});
 $("nextBtn").addEventListener("click",()=>{
  if(current<10){current++;render();}
- else{$("game").style.display="none";$("finish").classList.add("show");const n=found.filter(Boolean).length;$("score").textContent=n+" z 11";$("scoreText").textContent=n===11?"Skvělá práce! Našel/našla jsi nesrovnalost u každého případu.":n>=7?"Výborně! Všiml/a sis mnoha podezřelých detailů.":n>=3?"Dobrá práce. Při dalším prohlížení zkus zpomalit a zaměřit se na drobnosti.":"Každý detektiv se učí pozorovat. Zkus si hru projít znovu a porovnávat detaily."; $("finish").scrollIntoView({behavior:"smooth"});}
+ else{$("game").style.display="none";$("finish").classList.add("show");const n=found.filter(Boolean).length;$("scoreText").textContent=n===11?"Skvělá práce! Našel/našla jsi nesrovnalost u každého případu.":n>=7?"Výborně! Všiml/a sis mnoha podezřelých detailů.":n>=3?"Dobrá práce. Při dalším prohlížení zkus zpomalit a zaměřit se na drobnosti.":"Každý detektiv se učí pozorovat. Zkus si hru projít znovu a porovnávat detaily."; $("finish").scrollIntoView({behavior:"smooth"});}
 });
 $("restartBtn").addEventListener("click",()=>{current=0;notes.fill("");found.fill(false);$("finish").classList.remove("show");$("game").style.display="block";render();$("game").scrollIntoView({behavior:"smooth"});});
 function openViewer(src){$("viewerImage").src=src;$("viewer").classList.add("open");}
