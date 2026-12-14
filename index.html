@@ -43,11 +43,6 @@ button.solution{background:#e8f4ed;color:#216342}
 button:disabled{opacity:.45;cursor:not-allowed}
 .solution-box{display:none;margin-top:16px;border:2px solid #b9ddc7;background:#f1faf4;border-radius:12px;padding:15px}
 .solution-box.show{display:block}
-.task-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.task-nav button{margin:0;width:34px;height:34px;padding:0;border-radius:50%;font-size:13px;background:#edf1f5;color:#42566e}
-.task-nav button.active{background:#315f91;color:#fff}
-.task-nav button.done{box-shadow:inset 0 0 0 2px #72a98a}
-.task-nav button:focus-visible{outline:3px solid #8bb9e8;outline-offset:2px}
 .solution-box h3{margin:0 0 8px;color:#216342}
 .solution-box img{display:block;max-width:100%;max-height:470px;object-fit:contain;margin:10px auto;border-radius:8px;background:#fff}
 .selfcheck{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:12px;background:#f7f9fc;border-radius:10px}
@@ -163,7 +158,6 @@ footer,.footer{color:var(--muted,#64748b)}
   <div class="progress" aria-label="Postup hrou"><span id="progressBar"></span></div>
  </div>
  <div class="image-frame"><img id="taskImage" alt="Obrázek k detektivnímu úkolu"></div>
- <div class="task-nav" id="taskNav" aria-label="Výběr obrázku"></div>
  <div class="prompt-grid">
   <div class="prompt"><strong>👀 Neobvyklé detaily</strong>Je na obrázku něco zvláštního, zdeformovaného nebo navíc?</div>
   <div class="prompt"><strong>🔤 Text a nápisy</strong>Dávají písmena, čísla a nápisy smysl?</div>
@@ -205,19 +199,6 @@ const $=id=>document.getElementById(id);
 function render(){
  $("counter").textContent="Úkol "+(current+1)+" z 11";
  $("progressBar").style.width=((current+1)/11*100)+"%";
- const nav=$("taskNav");
- nav.innerHTML="";
- images.forEach((image,i)=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=i+1;
-  button.title="Přejít na obrázek "+(i+1);
-  button.setAttribute("aria-label","Přejít na obrázek "+(i+1));
-  if(i===current)button.classList.add("active");
-  if(found[i])button.classList.add("done");
-  button.addEventListener("click",()=>{current=i;render();});
-  nav.appendChild(button);
- });
  $("taskImage").src=images[current];
  $("taskImage").alt="AI obrázek číslo "+(current+1);
  $("observation").value=notes[current];
